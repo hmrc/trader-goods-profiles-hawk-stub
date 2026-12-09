@@ -16,15 +16,25 @@
 
 package uk.gov.hmrc.tradergoodsprofileshawkstub.models
 
-import enumeratum.values.{IntEnumEntry, IntPlayEnum}
+import play.api.libs.json._
 
-sealed abstract class Category(val value: Int, val name: String) extends IntEnumEntry
+enum Category(val value: Int, val name: String) {
+  case Excluded extends Category(1, "Excluded")
+  case Controlled extends Category(2, "Controlled")
+  case Standard extends Category(3, "Standard")
+}
 
-object Category extends IntPlayEnum[Category] {
+object Category {
 
-  override def values: IndexedSeq[Category] = findValues
-
-  case object Excluded extends Category(1, "Excluded")
-  case object Controlled extends Category(2, "Controlled")
-  case object Standard extends Category(3, "Standard")
+  implicit val format: Format[Category] = Format(
+    Reads {
+      case JsNumber(value) if value.isValidInt =>
+        values.find(_.value == value.toInt) match {
+          case Some(category) => JsSuccess(category)
+          case None           => JsError("error.expected.validenumvalue")
+        }
+      case _                                   => JsError("error.expected.enumnumber")
+    },
+    Writes(category => JsNumber(category.value))
+  )
 }

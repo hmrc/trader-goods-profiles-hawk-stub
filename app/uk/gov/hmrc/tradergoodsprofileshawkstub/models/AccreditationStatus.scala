@@ -16,19 +16,29 @@
 
 package uk.gov.hmrc.tradergoodsprofileshawkstub.models
 
-import enumeratum.{EnumEntry, PlayEnum}
+import play.api.libs.json._
 
-sealed abstract class AccreditationStatus(override val entryName: String) extends EnumEntry
+enum AccreditationStatus(val value: String) {
+  case NotRequested extends AccreditationStatus("Not Requested")
+  case Requested extends AccreditationStatus("Requested")
+  case InProgress extends AccreditationStatus("In progress")
+  case InformationRequested extends AccreditationStatus("Information Requested")
+  case Withdrawn extends AccreditationStatus("Withdrawn")
+  case Approved extends AccreditationStatus("Approved")
+  case Rejected extends AccreditationStatus("Rejected")
+}
 
-object AccreditationStatus extends PlayEnum[AccreditationStatus] {
+object AccreditationStatus {
 
-  override val values: IndexedSeq[AccreditationStatus] = findValues
-
-  case object NotRequested extends AccreditationStatus("Not Requested")
-  case object Requested extends AccreditationStatus("Requested")
-  case object InProgress extends AccreditationStatus("In progress")
-  case object InformationRequested extends AccreditationStatus("Information Requested")
-  case object Withdrawn extends AccreditationStatus("Withdrawn")
-  case object Approved extends AccreditationStatus("Approved")
-  case object Rejected extends AccreditationStatus("Rejected")
+  implicit val format: Format[AccreditationStatus] = Format(
+    Reads {
+      case JsString(value) =>
+        values.find(_.value == value) match {
+          case Some(status) => JsSuccess(status)
+          case None         => JsError("error.expected.validenumvalue")
+        }
+      case _               => JsError("error.expected.enumstring")
+    },
+    Writes(status => JsString(status.value))
+  )
 }

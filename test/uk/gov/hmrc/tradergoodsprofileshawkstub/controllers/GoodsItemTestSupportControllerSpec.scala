@@ -74,7 +74,7 @@ class GoodsItemTestSupportControllerSpec
         .withJsonBody(Json.toJson(patchRequest))
         .withHeaders("Content-Type" -> "application/json")
 
-      val result  = route(app, request).value
+      val result = route(app, request).value
 
       status(result) mustEqual OK
       verify(mockRepository, times(1)).patch(patchRequest)
@@ -101,7 +101,7 @@ class GoodsItemTestSupportControllerSpec
         .withJsonBody(Json.toJson(patchRequest))
         .withHeaders("Content-Type" -> "application/json")
 
-      val result  = route(app, request).value
+      val result = route(app, request).value
 
       status(result) mustEqual OK
       verify(mockRepository, times(1)).patch(patchRequest)
@@ -117,7 +117,7 @@ class GoodsItemTestSupportControllerSpec
         .withJsonBody(Json.toJson(patchRequest))
         .withHeaders("Content-Type" -> "application/json")
 
-      val result  = route(app, request).value
+      val result = route(app, request).value
 
       status(result) mustEqual NOT_FOUND
       verify(mockRepository, times(1)).patch(patchRequest)
@@ -131,7 +131,7 @@ class GoodsItemTestSupportControllerSpec
         .withJsonBody(Json.toJson(invalidPayload))
         .withHeaders("Content-Type" -> "application/json")
 
-      val result  = route(app, request).value
+      val result = route(app, request).value
 
       status(result) mustEqual BAD_REQUEST
     }
