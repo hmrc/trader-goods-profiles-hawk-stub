@@ -16,15 +16,25 @@
 
 package uk.gov.hmrc.tradergoodsprofileshawkstub.models
 
-import enumeratum.{EnumEntry, PlayEnum}
+import play.api.libs.json._
 
-sealed abstract class Declarable(override val entryName: String) extends EnumEntry
+enum Declarable(val value: String) {
+  case ImmiReady extends Declarable("IMMI Ready")
+  case ImmiNotReady extends Declarable("Not ready for IMMI")
+  case NotReady extends Declarable("Not Ready For Use")
+}
 
-object Declarable extends PlayEnum[Declarable] {
+object Declarable {
 
-  override def values: IndexedSeq[Declarable] = findValues
-
-  case object ImmiReady extends Declarable("IMMI Ready")
-  case object ImmiNotReady extends Declarable("Not ready for IMMI")
-  case object NotReady extends Declarable("Not Ready For Use")
+  implicit val format: Format[Declarable] = Format(
+    Reads {
+      case JsString(value) =>
+        values.find(_.value == value) match {
+          case Some(declarable) => JsSuccess(declarable)
+          case None             => JsError("error.expected.validenumvalue")
+        }
+      case _               => JsError("error.expected.enumstring")
+    },
+    Writes(declarable => JsString(declarable.value))
+  )
 }

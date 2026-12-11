@@ -38,9 +38,9 @@ class HeaderPropagationFilter @Inject() (
       val forwardedHost = request.headers.get("X-Forwarded-Host")
 
       val headers = Seq(
-        Some("X-Correlation-Id"              -> correlationId),
+        Some("X-Correlation-Id" -> correlationId),
         forwardedHost.map("X-Forwarded-Host" -> _),
-        Some("Content-Type"                  -> "application/json")
+        Some("Content-Type"     -> "application/json")
       ).flatten
 
       result.withHeaders(headers: _*)

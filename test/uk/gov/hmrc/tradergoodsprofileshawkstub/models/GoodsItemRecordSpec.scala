@@ -347,7 +347,7 @@ class GoodsItemRecordSpec extends AnyFreeSpec with Matchers with OptionValues {
           "version"                  -> minimumGoodsItemRecord.metadata.version,
           "active"                   -> minimumGoodsItemRecord.metadata.active,
           "toReview"                 -> minimumGoodsItemRecord.metadata.toReview,
-          "declarable"               -> Declarable.NotReady.entryName,
+          "declarable"               -> Declarable.NotReady.value,
           "locked"                   -> minimumGoodsItemRecord.metadata.locked,
           "srcSystemName"            -> minimumGoodsItemRecord.metadata.srcSystemName,
           "createdDateTime"          -> minimumGoodsItemRecord.metadata.createdDateTime,
